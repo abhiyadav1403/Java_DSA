@@ -1,0 +1,44 @@
+package Binary_Search;
+
+public class Search_2D_Matrix {
+    public boolean searchMatrix(int[][] matrix, int target){
+        int totalRow = matrix.length;
+        int totalCol = matrix[0].length;
+
+        int n = totalRow * totalCol;
+
+//        1D array
+        int s =0;
+        int e = n-1;
+
+//        Binary Search
+        while(s <=e ){
+            int mid = s + (e-s)/2;
+            int rowIndex = mid / totalCol;
+            int colIndex = mid % totalCol;
+
+            if(matrix[rowIndex][colIndex] == target){
+                return true;
+            }
+            else if (matrix[rowIndex][colIndex] > target){
+//                left
+                e = mid -1;
+            }
+            else{
+//                right
+                s= mid+1;
+            }
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        int [][] arr = new int[][]{
+                {1,2,3,4},
+                {5,6,7,8},
+        };
+        Search_2D_Matrix s = new Search_2D_Matrix();
+        System.out.println(s.searchMatrix(arr,2));
+
+    }
+}
